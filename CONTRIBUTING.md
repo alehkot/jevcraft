@@ -16,10 +16,9 @@ When you add a question, define it in [`src/decisions`](src/decisions/index.js):
 ```sh
 npm ci
 cp .env.example .env   # add a TypeSafe key; a Minecraft server is optional
-npm test               # no network, no server
 ```
 
-Node 22 or newer. `npm test` runs about two thousand tests in about a minute and needs no key.
+Use Node 22 or newer. Run `bash .ci/check.sh` from a Git checkout for the same offline checks as Woodpecker on `companion`. The script installs locked dependencies first, which may need registry access. The checks themselves need no Minecraft server or model key. For a quicker check after installing dependencies, run one included suite, for example `node test/animals.test.js`. `npm test` does not run the suite.
 
 ## Kinds of change, and what to include
 

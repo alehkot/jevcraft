@@ -266,7 +266,7 @@ The same bot takes requests in game chat, starting with "Jev": `Jev follow me`, 
 ## Development
 
 ```sh
-npm test                        # about 4,300 tests, no server or key
+bash .ci/check.sh              # installs dependencies, then runs offline checks
 node scripts/replay-suite.js    # recorded decisions, asked live
 ```
 
