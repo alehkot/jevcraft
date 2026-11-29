@@ -72,6 +72,7 @@ OFFLINE_SUITES=(
   test/chores.test.js
   test/garden.test.js
   test/animals.test.js
+  test/pen.test.js
 )
 for suite in "${OFFLINE_SUITES[@]}"; do
   echo "== $suite"

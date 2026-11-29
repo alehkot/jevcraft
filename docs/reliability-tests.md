@@ -3,6 +3,22 @@
 The roadmap remains open. These checks cover specific improvements, not every
 terrain, recipe, or interruption the bot may encounter.
 
+## Herd pen checks in CI
+
+The shared offline check runs [the pen suite](../test/pen.test.js) on the
+`companion` branch. Run just that suite after installing the locked dependencies
+with `node test/pen.test.js`. It uses an in-memory world and a fake bot to
+check site and wood selection, fence and gate placement, herd entry and retry,
+and protection of a standing pen. It makes no Minecraft or model calls.
+The suite used to be syntax-checked but not executed by CI; live herd behavior
+still requires a separate check.
+
+Added to the allowlist from `companion` base `45e490a`. A local shell fixture
+confirmed all 42 existing suites still run, the pen suite is invoked once,
+and a pen test failure fails the check. The pen source and test passed syntax
+checks. The locked dependencies were not cached locally; the real suite
+runs in the normal macOS and Pi 5 pipelines.
+
 ## Carrying batches for combined requests
 
 Ordinary combined requests still gather shared materials before crafting. When
