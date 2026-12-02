@@ -3,6 +3,12 @@
 The roadmap remains open. These checks cover specific improvements, not every
 terrain, recipe, or interruption the bot may encounter.
 
+For the current offline checks, see [the contributor instructions](../CONTRIBUTING.md)
+and the [CI suite list](../.ci/check.sh). `npm test` checks the Node version and
+prints a notice; it does not run those suites. The historical tests marked below
+are no longer present on `companion` and are not evidence of current CI coverage.
+Live fixtures that are still present require a separate, disposable server.
+
 ## Herd pen checks in CI
 
 The shared offline check runs [the pen suite](../test/pen.test.js) on the
@@ -53,7 +59,7 @@ recover the missing inventory or have evidence that the recipient collected it
 before continuing. This prevents sending duplicates when a reconnect happens
 after a throw and the bot still carries spare copies.
 
-`node --test test/delivery.test.js` covers spare stock, partial pickups, previous
+The retired `test/delivery.test.js` covered spare stock, partial pickups, previous
 completed handovers, exact stack splitting, and a recipient moving away.
 
 Chest fallback is covered separately below. Its `method: "chest"` evidence means
@@ -85,7 +91,7 @@ fuel or input through a saved supply subtask. While a furnace is open, carried
 counts come from that window. Fuel already burning is not treated as a missing
 plank to replace from the next recipe's reserves.
 
-`node --test test/smelting.test.js` checks cancellation/resume and fuel accounting.
+The retired `test/smelting.test.js` checked cancellation, resumption and fuel accounting.
 For the real-server test, run
 `MC_PORT=<isolated-port> node scripts/furnace-recovery-test.js`. Apply the printed
 artifact directory's `setup.json` commands and create its `ready` file. When the
@@ -109,10 +115,10 @@ close, open failure, or disconnect. Known remaining burn ticks are usable even
 before the total-duration packet arrives. Stop is checked before refueling and
 after waiting for initial fuel status.
 
-`test/furnace-properties.test.js` exercises the installed Mineflayer furnace
+The retired `test/furnace-properties.test.js` exercised the installed Mineflayer furnace
 plugin with initial packets arriving before its open promise resolves. It also
-checks property order, other window IDs, reused IDs, failed opens, and disconnect
-cleanup. `test/smelting.test.js` verifies remaining burn time and cancellation
+checked property order, other window IDs, reused IDs, failed opens, and disconnect
+cleanup. The retired `test/smelting.test.js` verified remaining burn time and cancellation
 before a fuel transfer.
 
 A stricter fuel-budget check in `scripts/workstation-access-test.js` reproduced
@@ -162,7 +168,7 @@ actions to remove surplus supplies and their gathering/crafting dependencies.
 It retains whole recipe yields, tool requirements, requested-output reserves,
 and separate fuel allowances for smelts that cannot be merged.
 
-`test/batch-plan.test.js` checks the exact-stock regression, reduced log gathering,
+The retired `test/batch-plan.test.js` checked the exact-stock regression, reduced log gathering,
 29 partial-inventory quantities, distinct furnace inputs, and tool progression.
 The isolated gameplay fixture is:
 
@@ -211,11 +217,11 @@ reserved before fuel preparation, so the same cobblestone cannot build a furnace
 and become stone, and the same logs cannot become both charcoal and plank fuel.
 Mining and hunting recalculate their remaining target after preparing tools.
 
-`test/acquisition-accounting.test.js` covers raw-iron and nugget conversion cycles,
+The retired `test/acquisition-accounting.test.js` covered raw-iron and nugget conversion cycles,
 valid unpacking, furnace construction, charcoal fuel, reusable tools, and a mixed
-stone/armor/plank request. It also replays 96 seeded mixed requests through every
+stone/armor/plank request. It also replayed 96 seeded mixed requests through every
 action's prerequisites, consumption, production, and requested final inventory.
-All 96 pass, as do the exact 14 previously saved failures. All 466 automated tests
+All 96 passed, as did the 14 previously saved failures. All 466 automated tests
 passed on 2026-09-19.
 
 ```sh
@@ -240,7 +246,7 @@ search. Ore's catalog depth was being mistaken for the observed block's depth.
 `reachableLocalMine` now surveys a bounded short route to dry mining positions
 before requiring expedition supplies. The survey does not travel, dig, or place
 blocks, rejects deep descents and diving routes, and restores movement settings
-on cancellation. `test/mining-access.test.js` covers those boundaries.
+on cancellation. The retired `test/mining-access.test.js` covered those boundaries.
 
 The next run, `acquisition-accounting-mu8w7a2f`, completed the request and verified
 all three deliveries, two input batches, and 17 fuel planks, but failed its exact
@@ -368,7 +374,7 @@ and initial positions were controlled; this is not fresh Survival acceptance.
 All nested classifiers for a player request share its cancellation signal.
 Chat/Observatory stop, death, and disconnect abort outstanding interpretation
 calls and fence off old results, allowing a new request to proceed without waiting
-for the old call's timeout/retries. `test/typesafe-provider.test.js` checks this
+for the old call's timeout/retries. The retired `test/typesafe-provider.test.js` checked this
 with a deliberately stalled transport and a subsequent fresh request.
 
 ## Reachable crafting tables and furnaces
@@ -396,8 +402,8 @@ batches. A request for a carried table or furnace still needs an inventory item;
 an existing station cannot stand in for that output. Saved smelting batches
 continue to require their original furnace rather than making a replacement.
 
-`test/crafting.test.js`, `test/smelting.test.js`, and
-`test/workstation-access.test.js` cover sealed nearest tables, alternative
+The retired suites `test/crafting.test.js`, `test/smelting.test.js`, and
+`test/workstation-access.test.js` covered sealed nearest tables, alternative
 selection, incremental searches, cancellation, changed blocks, movement
 restoration, saved furnace identity, unloaded saved locations, replacement
 recipes, and cancellation during planning.
@@ -450,7 +456,7 @@ The existing distance, health, hunger, five-attempt, and 30-second travel limits
 remain in effect. This is bounded retrieval of observed drops, not a search
 across unknown chunks or a promise to recover every death inventory.
 
-`test/recovery.test.js` covers blocked/unsafe nearest stacks, incremental route
+The retired `test/recovery.test.js` covered blocked/unsafe nearest stacks, incremental route
 search, cancellation during search and after pickup, inventory evidence, and
 restoration of movement settings. For the real-server fixture:
 
@@ -486,8 +492,8 @@ is no longer mistaken for fluid level when checking whether Jev's head is
 submerged. Routing, collision geometry, and fluid depth stay in code; the
 existing Jev travel classifier still decides whether to use a boat.
 
-`test/movement.test.js`, `test/surface.test.js`, `test/vitals.test.js`,
-`test/boats.test.js`, and `test/recovery.test.js` cover these distinctions.
+The retired suites `test/movement.test.js`, `test/surface.test.js`,
+`test/vitals.test.js`, `test/boats.test.js`, and `test/recovery.test.js` covered these distinctions.
 For isolated gameplay tests:
 
 ```sh
@@ -525,8 +531,8 @@ The original accounting fixture `acquisition-accounting-mu8w7a2f` exposed a
 falling cobblestone at y57 and navigation toward an outdated item position,
 with ten stone blocks broken for eight required drops. That run alone does not
 prove whether every extra block was a replacement or navigation excavation.
-`test/drop-collection.test.js` reproduces the old collection branch navigating
-to an airborne cell with digging enabled, then covers moving/late drops,
+The retired `test/drop-collection.test.js` reproduced the old collection branch navigating
+to an airborne cell with digging enabled, then covered moving/late drops,
 inventory evidence, alternatives, cooldowns, unsafe routes, partial footing,
 cancellation and movement restoration.
 
@@ -562,7 +568,7 @@ recovery to continue after the old tool breaks or the connection restarts.
 Wet/unsafe targets, protected construction and minimum mining heights retain
 their restrictions. Healthy tools do not trigger this fallback.
 
-`test/tool-recovery.test.js` reproduces the missed ordinary-request recovery and
+The retired `test/tool-recovery.test.js` reproduced the missed ordinary-request recovery and
 the missing continuation after tool breakage, alongside recipe funding, station
 availability, inventory evidence and interruption checks. For the real fixture:
 
@@ -1095,9 +1101,9 @@ the completed request. All 517 automated tests pass with the fix, including
 scope validation and forwarding. The isolated real-session test
 `maintenance-resume-mu943876` passed: starting paused with a completed request
 and an older unfinished build, it woke into idle companion behavior while
-preserving the entire current checkpoint and its suspended task. Run it with
-`MC_PORT=<isolated-fixture-port> node scripts/maintenance-resume-test.js`, apply
-its generated setup in that fixture console and create `ready`. The initial
+preserving the entire current checkpoint and its suspended task. The historical
+fixture script `scripts/maintenance-resume-test.js` is no longer present on
+`companion`. The initial
 `maintenance-resume-mu942tjw` fixture failed during setup because its saved
 survival record omitted the required version; that artifact is preserved.
 
