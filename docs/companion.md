@@ -26,6 +26,12 @@ Stay-close mode remembers the player and radius in this world across jobs and re
 
 A landmark belongs to one request. Jev picks it from your position when you ask and gives you its coordinates. You can name a nearby block such as a chest, furnace or crafting table, a tree, or a visible creature's current spot. You can also point at a block within 32 blocks. When Jev cannot resolve the spot, it asks you to choose again.
 
+## Idle chores
+
+With `JEV_IDLE=wait`, Jev can do small chores in the Overworld during daylight when no request is running. Leaving `JEV_CHORES` unset allows all three: `trees` for tidying and replanting trees Jev cut, `garden` for tending crops, and `animals` for keeping and breeding a herd. The garden and herd chores need a nearby house. When the herd, site and materials allow it, the animals chore can build a pen and lead animals into it. A request or `Jev stop` interrupts the chore; it is not saved as a request to resume.
+
+Set `JEV_CHORES=off` if you want no idle chores, for example in a shared build world. For only certain chores, use a comma-separated list such as `JEV_CHORES=trees,animals`. This setting does not turn off ordinary self-defense or affect jobs players ask Jev to do.
+
 ## Dreams
 
 A dream is something Jev works toward whenever nobody has asked it for anything. Two are standing goals, and a dream can also be any single request:
