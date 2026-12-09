@@ -58,10 +58,12 @@ function resumeSaved(saved, { currentOnly = false, prefer = null } = {}) {
   for (let i = tasks.length - 1; i >= 0; i--) {
     if (playerWork(tasks[i])) return { ...tasks[i], suspendedTasks: tasks.slice(0, i) };
   }
+  // An explicit resume should not relaunch a request already parked as impossible.
+  if (impossible(saved)) return null;
   if (saved.status !== 'complete') return saved;
   while (tasks.length) {
     const previous = tasks.pop();
-    if (unfinished(previous)) return { ...previous, suspendedTasks: tasks };
+    if (unfinished(previous) && !impossible(previous)) return { ...previous, suspendedTasks: tasks };
   }
   return saved;
 }
