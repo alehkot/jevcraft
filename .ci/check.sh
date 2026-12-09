@@ -50,6 +50,7 @@ OFFLINE_SUITES=(
   test/furnishings.test.js
   test/guard.test.js
   test/agenda.test.js
+  test/suspended-tasks.test.js
   test/build-around.test.js
   test/night-light.test.js
   test/held-choices.test.js
